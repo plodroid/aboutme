@@ -4,194 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>plodroid</title>
-<meta name="description" content="plodroid: tech enthusiast, creative builder, professional overthinker of ideas. Hardware, AI, games and things I'm building.">
-<meta name="theme-color" content="#1f1b19">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f1b19'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff6b57'/%3E%3C/svg%3E">
+<meta name="description" content="plodroid: we take computers apart, tweak everything and build things that actually run. Hardware, AI, Minecraft and what we're building next.">
+<meta name="theme-color" content="#ff6b57">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6b57'/%3E%3Crect x='7' y='10' width='18' height='12' rx='6' fill='%231f1b19'/%3E%3Ccircle cx='12.5' cy='16' r='2' fill='%237fd8b5'/%3E%3Ccircle cx='19.5' cy='16' r='2' fill='%237fd8b5'/%3E%3C/svg%3E">
+<link rel="preload" href="src/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="src/styles.css">
 <script type="module" src="src/main.js"></script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
-<div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
-<nav class="dock" aria-label="Sections">
-  <a href="#hero" class="dock-home" aria-label="Top">p</a>
-  <a href="#about">about</a>
-  <a href="#hardware">hardware</a>
-  <a href="#ai">ai lab</a>
-  <a href="#code">code</a>
-  <a href="#ambition">ambition</a>
-  <a href="#fun">fun</a>
-  <a href="#projects">projects</a>
-  <a href="#connect">say hi</a>
-</nav>
+<header class="bar" id="bar">
+  <a class="bar-mark" href="#top" aria-label="plodroid, back to top">plodroid</a>
+  <nav class="bar-links" id="bar-links" aria-label="plodroid elsewhere"></nav>
+  <i class="bar-progress" id="progress" aria-hidden="true"></i>
+</header>
 
 <main>
-<!-- HERO -->
-<section id="hero" class="s s-hero" aria-labelledby="h-hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="mono muted">hi, i'm</p>
-      <h1 id="h-hero">plodroid</h1>
-      <p class="typed" id="typed" aria-label="tech enthusiast. creative builder. professional overthinker of ideas."><span id="typed-text"></span><b class="caret" aria-hidden="true"></b></p>
-      <p class="lede" id="hero-summary"></p>
-      <div class="row">
-        <a class="btn btn-primary magnetic" href="#about">Explore the rest</a>
-        <a class="btn magnetic" href="#projects">See what I'm building</a>
-      </div>
-    </div>
-    <div class="hero-stage" aria-label="Decorative desktop window">
-      <div class="win tilt" data-depth="0.04">
-        <div class="win-bar"><i></i><i></i><i></i><span class="mono">plodroid.app</span></div>
-        <div class="win-body" id="avatar-egg" role="button" tabindex="0" aria-label="plodroid avatar. Click it a few times."><div data-asset="hero.avatar" data-eager></div></div>
-      </div>
-      <div class="float f1 drag spring" data-depth="-0.08" data-drag-home><div data-asset="hero.floatGpu" data-eager></div></div>
-      <div class="float f2 drag spring" data-depth="0.1" data-drag-home><div data-asset="hero.floatController" data-eager></div></div>
-      <p class="hint mono muted">psst: try dragging things</p>
-    </div>
-  </div>
-  <a class="scrollcue mono" href="#about" aria-label="Scroll to the next section">scroll &darr;</a>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="s s-about" aria-labelledby="h-about">
-  <div class="wrap">
-    <header class="sh reveal"><h2 id="h-about">Who I actually am</h2>
-    <p class="lede">The short version is up top. This is the longer one, in small pieces.</p></header>
-    <div class="about-grid">
-      <div class="about-cards" id="about-cards"></div>
-      <div class="about-side reveal"><div data-asset="about.workspace"></div><p class="mono muted cap">my workspace, once you add the photo</p></div>
-    </div>
-    <p class="honest reveal"><b>Honest note:</b> I'm still learning. I know some coding and I use AI for the harder parts. This site shows what I'm interested in and working towards, not a list of things I've already mastered.</p>
-  </div>
-</section>
-
-<!-- HARDWARE -->
-<section id="hardware" class="s s-hw" aria-labelledby="h-hw">
-  <div class="wrap">
-    <header class="sh reveal"><h2 id="h-hw">Hardware workbench</h2>
-    <p class="lede">I like understanding the parts, not just using the whole. PC building, upgrading, tweaking and troubleshooting are what I want to get better at. Pick a part from the tray.</p></header>
-    <div class="bench">
-      <div class="tray" id="tray" role="group" aria-label="Parts tray"></div>
-      <aside class="spec" id="spec" aria-live="polite">
-        <p class="mono tag" id="spec-tag">select a part</p>
-        <h3 id="spec-name">Parts tray</h3>
-        <p id="spec-note">Click, tap or press Enter on any part to read my note on it.</p>
-        <p class="mono muted small">No specs listed: these are things I'm into, not an inventory.</p>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- AI LAB -->
-<section id="ai" class="s s-ai" aria-labelledby="h-ai">
-  <div class="wrap">
-    <header class="sh reveal"><h2 id="h-ai">AI lab</h2>
-    <p class="lede">I use AI as a development partner and like finding out what each model is good at. Click a tool.</p></header>
-    <div class="ai-grid">
-      <div class="ai-tools" id="ai-tools" role="tablist" aria-label="AI tools"></div>
-      <div class="ai-panel" id="ai-panel" role="tabpanel" aria-live="polite"></div>
-    </div>
-    <figure class="orbit reveal" aria-label="Concept sketch of several AI models feeding one idea">
-      <svg viewBox="0 0 640 150" role="img" aria-labelledby="orbit-t"><title id="orbit-t">Several AI models pointing at one idea</title>
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5" opacity=".5"><path d="M110 30 C250 30 300 75 440 75"/><path d="M110 75 L440 75"/><path d="M110 120 C250 120 300 75 440 75"/></g>
-        <g class="node"><circle cx="90" cy="30" r="20"/><circle cx="90" cy="75" r="20"/><circle cx="90" cy="120" r="20"/></g>
-        <g class="mono-svg"><text x="90" y="34" text-anchor="middle">AI</text><text x="90" y="79" text-anchor="middle">AI</text><text x="90" y="124" text-anchor="middle">AI</text><text x="490" y="80" text-anchor="start">my idea, finished</text></g>
-        <circle cx="460" cy="75" r="14" class="core"/>
-      </svg>
-      <figcaption class="mono muted">Concept sketch only: not a real integration. I compare tools, I haven't wired them together.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- CODE -->
-<section id="code" class="s s-code" aria-labelledby="h-code">
-  <div class="wrap code-grid">
-    <div class="reveal">
-      <h2 id="h-code">Things I like to build</h2>
-      <p class="lede">Websites, small apps, digital products, game mods, Minecraft resource packs, AI experiments and custom interfaces. I take an idea and keep poking until it runs.</p>
-      <ul class="legend mono">
-        <li><span class="dot live"></span>live: running for real</li>
-        <li><span class="dot building"></span>building: in progress</li>
-        <li><span class="dot idea"></span>idea: not started</li>
-      </ul>
-    </div>
-    <div class="editor reveal">
-      <div class="win-bar"><i></i><i></i><i></i><span class="mono">plodroid.js</span></div>
-      <pre class="mono" id="code-pre" tabindex="0" aria-label="Code snippet about what I'm building"></pre>
-      <div data-asset="code.editor" class="ed-shot"></div>
-    </div>
-  </div>
-</section>
-
-<!-- AMBITION -->
-<section id="ambition" class="s s-biz" aria-labelledby="h-biz">
-  <div class="wrap">
-    <header class="sh reveal"><h2 id="h-biz">Big ideas, small steps</h2>
-    <p class="lede">I want to build websites and apps, take on freelance digital work, make digital products and maybe start something of my own. I'm learning how businesses work along the way.</p></header>
-    <div class="biz-grid">
-      <div class="biz-card reveal">
-        <div class="biz-switch">
-          <span class="mono">reality</span>
-          <button class="switch" id="ambition-switch" role="switch" aria-checked="false" aria-label="Show ambition instead of current reality"><i></i></button>
-          <span class="mono">ambition</span>
-        </div>
-        <h3 id="ambition-title">Right now</h3>
-        <ul id="ambition-list"></ul>
-        <p class="joke" id="ambition-joke"></p>
-      </div>
-      <div class="biz-objects" aria-hidden="false">
-        <div class="obj o1 drag" data-depth="0.06"><div data-asset="business.laptop"></div></div>
-        <div class="obj o2 drag" data-depth="-0.05"><div data-asset="business.notebook"></div></div>
-        <div class="obj o3 drag" data-depth="0.08"><div data-asset="business.coffee"></div></div>
-        <div class="obj o4 drag" data-depth="-0.03"><div data-asset="business.briefcase"></div></div>
-        <div class="obj o5 drag" data-depth="0.05"><div data-asset="business.businessCard"></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FUN -->
-<section id="fun" class="s s-fun" aria-labelledby="h-fun">
-  <div class="wrap">
-    <header class="sh reveal"><h2 id="h-fun">The fun side</h2>
-    <p class="lede">Games, headphones, boxing gloves. Drag the stickers, or tap one to read about it.</p></header>
-    <div class="fun-grid">
-      <div class="board" id="board"></div>
-      <aside class="fun-side">
-        <div class="cube-wrap"><div class="cube" id="cube" role="button" tabindex="0" aria-label="Minecraft-style block. Click to spin it."><i class="top"></i><i class="front"></i><i class="right"></i><i class="left"></i><i class="back"></i><i class="bottom"></i></div></div>
-        <p class="mono muted small center">a block, in CSS. click to spin, drag to turn.</p>
-        <div class="note" id="fun-note" aria-live="polite"><h3>Minecraft</h3><p>My favourite game, and the one I like most for its creative and technical side: mods, resource packs and changing how everything looks.</p></div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="s s-proj" aria-labelledby="h-proj">
-  <div class="wrap">
-    <header class="sh reveal"><h2 id="h-proj">Projects</h2>
-    <p class="lede">Only real things and clearly marked ideas. Edit them in <code>src/data/profile.js</code>.</p></header>
-    <div id="project-list" class="plist"></div>
-  </div>
-</section>
-
-<!-- CONNECT -->
-<section id="connect" class="s s-connect" aria-labelledby="h-connect">
-  <div class="wrap center">
-    <h2 id="h-connect">that's a little bit of me.<br>now you know who you're dealing with.</h2>
-    <p class="lede">If any of this sounds like your kind of thing, say hi.</p>
-    <ul class="invites" id="invites"></ul>
-    <ul class="social" id="social"></ul>
-    <button class="egg magnetic" id="egg" aria-label="A small button. Press it.">
-      <span data-asset="connect.egg" data-eager></span><span class="egg-label mono">don't press</span>
+<!-- HERO: the name as a monument -->
+<section id="top" class="ch ch-coral hero" data-ink="dark" aria-labelledby="h-top">
+  <div class="hero-top">
+    <p class="hero-intro" id="hero-intro" data-load style="--d:380ms"></p>
+    <button class="btn btn-ink" id="explore" type="button" data-load style="--d:470ms">
+      <span class="btn-text">Explore the rest</span>
+      <svg class="globe" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="8.5" ry="19"/><path d="M5 24h38M8.5 14h31M8.5 34h31"/></svg>
     </button>
-    <p class="mono muted small" id="egg-msg" aria-live="polite"></p>
-    <p class="mono muted small">Built by hand with HTML, CSS and JS. Hint: there's a classic cheat code in here.</p>
+  </div>
+  <div class="hero-objects" aria-hidden="true">
+    <div class="obj obj-ram drag spring" data-depth="0.07" data-asset="hardware.ram"></div>
+    <div class="obj obj-can drag spring" data-depth="-0.05" data-asset="fun.monster"></div>
+    <div class="obj obj-block drag spring" data-depth="0.11" data-asset="fun.minecraftBlock"></div>
+    <div class="obj obj-pi drag spring" data-depth="-0.08" data-asset="hardware.raspberryPi"></div>
+  </div>
+  <h1 class="monument" id="h-top" aria-label="plodroid"><span class="monument-word" id="monument" aria-hidden="true">plodroid</span></h1>
+</section>
+
+<!-- ABOUT: portrait as drop cap -->
+<section id="about" class="ch ch-cream about" data-ink="dark" aria-labelledby="h-about">
+  <div class="grid">
+    <div class="about-side">
+      <h2 id="h-about" class="h-sec" data-rise>Who we are</h2>
+      <dl class="facts" id="facts"></dl>
+    </div>
+    <div class="about-body">
+      <p class="statement" id="about-lead"><span class="dropcap" data-asset="hero.avatar" id="avatar-egg" role="button" tabindex="0" aria-label="plodroid avatar. Try clicking it a few times."></span><span class="fill-text" data-fill></span></p>
+      <p class="about-more" id="about-more" data-rise></p>
+    </div>
+  </div>
+  <div class="about-float" aria-hidden="true">
+    <div class="obj obj-pickaxe drag spring" data-depth="0.09" data-asset="fun.minecraftPickaxe"></div>
+  </div>
+</section>
+
+<div class="marquee ch ch-sunset" data-ink="dark" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- HARDWARE: square plate, spare text -->
+<section id="hardware" class="ch ch-ink hw" data-ink="light" aria-labelledby="h-hw">
+  <div class="hw-plate-wrap">
+    <div class="hw-plate" id="plate"><div class="plate-inner" id="plate-inner"></div></div>
+    <div class="obj obj-hw-chip" data-depth="-0.1" aria-hidden="true" data-asset="hardware.cpu"></div>
+  </div>
+  <div class="hw-copy">
+    <div>
+      <h2 id="h-hw" class="h-sec" data-rise>The workbench</h2>
+      <p class="hw-sub" data-rise>We want to know every part, not just use the whole. Pick one.</p>
+      <div class="tabs" id="tabs" role="tablist" aria-label="PC parts"></div>
+    </div>
+    <div class="hw-detail" id="hw-detail" role="tabpanel" aria-live="polite">
+      <h3 id="part-name"></h3>
+      <p id="part-note"></p>
+    </div>
+    <div class="cells">
+      <button class="cell cell-light" id="next-part" type="button">Next part</button>
+      <button class="cell cell-tone" id="spin-part" type="button">Spin it</button>
+    </div>
+  </div>
+</section>
+
+<!-- AI: one-size name columns -->
+<section id="ai" class="ch ch-peach ai" data-ink="dark" aria-labelledby="h-ai">
+  <div class="grid">
+    <h2 id="h-ai" class="h-sec ai-h" data-rise>The AI lab</h2>
+    <div class="ai-cols" id="ai-cols"></div>
+    <aside class="ai-preview" id="ai-preview" aria-live="polite">
+      <div class="ai-icon" id="ai-icon"></div>
+      <p class="ai-name" id="ai-name">Pick anything on the left</p>
+      <p class="ai-note" id="ai-note">Each name has a note. We compare models, code with them and build towards our own tools.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- WORK: names as one paragraph -->
+<section id="work" class="ch ch-cream work" data-ink="dark" aria-labelledby="h-work">
+  <div class="grid">
+    <p class="work-para" id="work-para"><span class="work-h" id="h-work">Things we build:</span> </p>
+    <div class="work-detail" id="work-detail" aria-live="polite"><span class="badge" id="work-badge">idea</span><span id="work-note">Tap any of them to see where it stands.</span></div>
+  </div>
+</section>
+
+<!-- LEVELS: now / next / someday -->
+<section id="levels" class="ch ch-ink levels" data-ink="light" aria-labelledby="h-levels">
+  <div class="grid">
+    <div class="lv-head">
+      <h2 id="h-levels" class="h-sec" data-rise>Now, next, someday</h2>
+      <p class="lv-sub" data-rise>Where we are today and where we're headed. Drag the bar to level up.</p>
+    </div>
+    <div class="lv-main">
+      <div class="xp" id="xp">
+        <div class="xp-bar" id="xp-bar" aria-hidden="true"></div>
+        <input class="xp-range" id="xp-range" type="range" min="0" max="100" step="1" value="0" aria-label="Level: now, next or someday" aria-valuetext="Now">
+        <div class="xp-stops" id="xp-stops"></div>
+      </div>
+      <div class="lv-card" id="lv-card" aria-live="polite">
+        <p class="lv-level" id="lv-level">Now</p>
+        <ul class="lv-list" id="lv-list"></ul>
+        <p class="lv-joke" id="lv-joke"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUN: staggered pieces in empty ground -->
+<section id="fun" class="ch ch-pink fun" data-ink="dark" aria-labelledby="h-fun">
+  <div class="grid">
+    <div class="fun-head">
+      <h2 id="h-fun" class="h-sec" data-rise>Off the clock</h2>
+      <p class="fun-note" id="fun-note" aria-live="polite">Games, the pink can and the gloves. Tap anything.</p>
+    </div>
+  </div>
+  <div class="fun-field" id="fun-field"></div>
+</section>
+
+<!-- CONTACT: the email as display type -->
+<section id="contact" class="ch ch-ink contact" data-ink="light" aria-labelledby="h-contact">
+  <h2 id="h-contact" class="contact-line" data-rise></h2>
+  <a class="email" id="email" href="mailto:housikiki@gmail.com"></a>
+  <div class="contact-foot">
+    <ul class="contact-links" id="contact-links"></ul>
+    <button class="egg" id="egg" type="button" aria-label="A present. Open it."><span data-asset="contact.egg"></span><span class="egg-msg" id="egg-msg">don't open this</span></button>
   </div>
 </section>
 </main>
+
+<footer class="ch ch-coral foot" data-ink="dark">
+  <p class="foot-word" id="foot-word" aria-hidden="true">plodroid</p>
+  <p class="foot-small">Made by hand by plodroid. Type: Archivo, SIL Open Font License. Somewhere in here there's a cheat code.</p>
+</footer>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

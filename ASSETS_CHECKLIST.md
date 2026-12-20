@@ -1,106 +1,90 @@
 # Assets checklist
 
-36 image slots (14 marked required, the rest optional). Generated from `src/data/assets.js`: run `npm run checklist` after editing the manifest.
+29 image slots (14 marked required, the rest optional). Generated from `src/data/assets.js`: run `npm run checklist` after editing the manifest.
 
 ## How to add your images
 
-1. Make your image (PNG, or any format as long as the filename matches exactly).
+1. Make your image as a PNG. Until it exists, the site shows a drawn placeholder labelled with the filename it is waiting for.
 2. Put it in `public/assets/` with the **exact filename** below.
 3. Refresh the page. The placeholder is replaced automatically. No code edits needed.
 
 Tips: use the recommended size or larger at the same aspect ratio (2x is fine for sharp screens). "Transparent" images need a real alpha channel. Keep files under ~300 KB where you can. Don't include private info (usernames, file paths, tokens) in screenshots.
 
-## Hero
+## Hero and about
 
 ### `plodroid-avatar.png` (required)
 - Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: A character or illustration representing plodroid. Sits inside the hero desktop window.
-- Composition: Centred subject, ~10% padding on all sides, no background.
+- What it is: Your avatar or mascot, the face of plodroid. Used at the top of the about section like a big drop capital.
+- Composition: Centred, square, about 8% padding. Bold shapes read better at small sizes.
 - Manifest id: `hero.avatar`
 
-### `hero-floating-gpu.png` (optional)
-- Size: 600 × 400 px (aspect ratio 3:2)
-- Background: transparent
-- What it is: A graphics card, drawn or rendered. Floats beside the hero window and can be dragged.
-- Composition: Angled three-quarter view, soft shadow baked in or none.
-- Manifest id: `hero.floatGpu`
-
-### `hero-floating-controller.png` (optional)
-- Size: 600 × 450 px (aspect ratio 4:3)
-- Background: transparent
-- What it is: A game controller. Floats near the hero window and can be dragged.
-- Composition: Slightly tilted, centred.
-- Manifest id: `hero.floatController`
-
-## Who I actually am
-
-### `about-workspace.png` (optional)
-- Size: 1200 × 900 px (aspect ratio 4:3)
-- Background: solid / not transparent
-- What it is: A photo or illustration of your desk / setup, used in the 'who I actually am' section.
-- Composition: Landscape, 4:3. Crop so the monitor or desk is the focus.
-- Manifest id: `about.workspace`
-
-## Technology and hardware
+## The workbench (hardware)
 
 ### `hw-desktop-pc.png` (required)
 - Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: A full desktop PC tower with monitor, or the tower alone.
+- What it is: A desktop PC, tower and monitor.
 - Composition: Front three-quarter view.
 - Manifest id: `hardware.desktopPc`
 
 ### `hw-cpu.png` (required)
-- Size: 600 × 600 px (aspect ratio 1:1)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: A CPU chip seen from above or at an angle.
-- Composition: Square crop, chip centred.
+- What it is: A CPU chip.
+- Composition: Shot from above at a slight angle, centred.
 - Manifest id: `hardware.cpu`
 
 ### `hw-gpu.png` (required)
-- Size: 800 × 500 px (aspect ratio 8:5)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: A graphics card with fans visible.
-- Composition: Side or three-quarter view.
+- What it is: A graphics card with its fans showing.
+- Composition: Card centred horizontally inside the square.
 - Manifest id: `hardware.gpu`
 
 ### `hw-ram.png` (required)
-- Size: 800 × 400 px (aspect ratio 2:1)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: One or two RAM sticks.
-- Composition: Lying flat, slight angle.
+- What it is: A RAM stick (also floats in the hero, tilted).
+- Composition: Stick centred, slight perspective. The site tilts it for you.
 - Manifest id: `hardware.ram`
 
 ### `hw-motherboard.png` (required)
 - Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
 - What it is: A motherboard from above.
-- Composition: Top-down, square.
+- Composition: Top-down, board fills ~85% of the square.
 - Manifest id: `hardware.motherboard`
 
-### `hw-pc-case.png` (required)
-- Size: 700 × 900 px (aspect ratio 7:9)
+### `hw-pc-case.png` (optional)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: An empty or built PC case.
-- Composition: Portrait, front three-quarter view.
+- What it is: A PC case, ideally with a glass side panel.
+- Composition: Portrait object centred in the square.
 - Manifest id: `hardware.pcCase`
 
 ### `hw-cooling.png` (required)
-- Size: 700 × 700 px (aspect ratio 1:1)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: A CPU cooler, AIO radiator or case fan.
-- Composition: Square crop.
+- What it is: A CPU cooler or case fan.
+- Composition: Square, fan face-on.
 - Manifest id: `hardware.cooling`
 
-### `hw-keyboard-mouse.png` (required)
-- Size: 900 × 500 px (aspect ratio 9:5)
+### `hw-raspberry-pi.png` (required)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: A keyboard and mouse together.
-- Composition: Top-down or slight angle, mouse on the right.
+- What it is: A Raspberry Pi board (also floats in the hero).
+- Composition: Board at a slight angle, ports visible.
+- Manifest id: `hardware.raspberryPi`
+
+### `hw-keyboard-mouse.png` (optional)
+- Size: 800 × 800 px (aspect ratio 1:1)
+- Background: transparent
+- What it is: A keyboard and mouse.
+- Composition: Mouse on the right, both inside the square.
 - Manifest id: `hardware.keyboardMouse`
 
-## AI lab
+## The AI lab
 
 ### `ai-chatgpt.png` (required)
 - Size: 400 × 400 px (aspect ratio 1:1)
@@ -133,150 +117,111 @@ Tips: use the recommended size or larger at the same aspect ratio (2x is fine fo
 ### `ai-other-models.png` (optional)
 - Size: 400 × 400 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: A generic 'other AI models' icon (sparkle, chip, question mark).
+- What it is: An icon for 'other AI models'.
 - Composition: Square, centred.
 - Manifest id: `ai.other`
 
 ### `ai-custom-experiments.png` (optional)
 - Size: 400 × 400 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: An icon for your own AI experiments (flask, robot, terminal).
+- What it is: An icon for your own AI experiments.
 - Composition: Square, centred.
 - Manifest id: `ai.custom`
 
-## Coding
+## Things we build
 
-### `code-editor-window.png` (optional)
-- Size: 1200 × 750 px (aspect ratio 8:5)
+### `project-this-website.png` (optional)
+- Size: 1200 × 900 px (aspect ratio 4:3)
 - Background: solid / not transparent
-- What it is: A screenshot or illustration of a code editor with something you made in it.
-- Composition: 16:10, crop out personal info (usernames, paths, tokens).
-- Manifest id: `code.editor`
+- What it is: A screenshot of this website.
+- Composition: 4:3 crop of the top of the page.
+- Manifest id: `work.website`
 
-## Business and ambition
+### `project-resource-pack.png` (optional)
+- Size: 1200 × 900 px (aspect ratio 4:3)
+- Background: solid / not transparent
+- What it is: A Minecraft resource pack idea, sketch or test.
+- Composition: 4:3.
+- Manifest id: `work.resourcePack`
 
-### `biz-briefcase.png` (optional)
-- Size: 600 × 500 px (aspect ratio 6:5)
-- Background: transparent
-- What it is: A briefcase.
-- Composition: Slight angle, centred.
-- Manifest id: `business.briefcase`
+### `project-ai-assistant.png` (optional)
+- Size: 1200 × 900 px (aspect ratio 4:3)
+- Background: solid / not transparent
+- What it is: A sketch of the AI assistant idea.
+- Composition: 4:3.
+- Manifest id: `work.aiAssistant`
 
-### `biz-laptop.png` (optional)
-- Size: 800 × 550 px (aspect ratio 16:11)
-- Background: transparent
-- What it is: A laptop, open.
-- Composition: Three-quarter view.
-- Manifest id: `business.laptop`
-
-### `biz-notebook.png` (optional)
-- Size: 500 × 650 px (aspect ratio 10:13)
-- Background: transparent
-- What it is: A notebook with a pen.
-- Composition: Portrait, slight tilt.
-- Manifest id: `business.notebook`
-
-### `biz-coffee.png` (optional)
-- Size: 450 × 450 px (aspect ratio 1:1)
-- Background: transparent
-- What it is: A coffee cup.
-- Composition: Square, slight top-down angle.
-- Manifest id: `business.coffee`
-
-### `biz-business-card.png` (optional)
-- Size: 700 × 420 px (aspect ratio 5:3)
-- Background: transparent
-- What it is: A business card with plodroid on it.
-- Composition: Landscape, 5:3.
-- Manifest id: `business.businessCard`
-
-## Games, hobbies and the fun side
+## Off the clock (games, drink, hobbies)
 
 ### `fun-minecraft-block.png` (required)
-- Size: 500 × 500 px (aspect ratio 1:1)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: A Minecraft block (grass, diamond ore, anything you like).
-- Composition: Isometric view, square.
+- What it is: A Minecraft block (also floats in the hero).
+- Composition: Isometric, square.
 - Manifest id: `fun.minecraftBlock`
 
 ### `fun-minecraft-pickaxe.png` (optional)
-- Size: 500 × 500 px (aspect ratio 1:1)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
 - What it is: A Minecraft pickaxe.
 - Composition: Diagonal, square.
 - Manifest id: `fun.minecraftPickaxe`
 
-### `fun-controller.png` (optional)
-- Size: 600 × 450 px (aspect ratio 4:3)
+### `fun-monster-pink.png` (required)
+- Size: 600 × 900 px (aspect ratio 2:3)
 - Background: transparent
-- What it is: A game controller sticker.
-- Composition: Centred.
+- What it is: A can of pink Monster Energy (also floats in the hero).
+- Composition: Can upright, portrait, a little room above and below.
+- Manifest id: `fun.monster`
+
+### `fun-controller.png` (optional)
+- Size: 800 × 800 px (aspect ratio 1:1)
+- Background: transparent
+- What it is: A game controller.
+- Composition: Square, slight tilt.
 - Manifest id: `fun.controller`
 
 ### `fun-repo.png` (optional)
-- Size: 500 × 500 px (aspect ratio 1:1)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: Something R.E.P.O.-themed (your own drawing is fine).
+- What it is: Something R.E.P.O.-themed.
 - Composition: Square.
 - Manifest id: `fun.repo`
 
 ### `fun-gta5.png` (optional)
-- Size: 500 × 500 px (aspect ratio 1:1)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: Something GTA V-themed (your own drawing is fine).
+- What it is: Something GTA V-themed.
 - Composition: Square.
 - Manifest id: `fun.gta`
 
 ### `fun-roblox.png` (optional)
-- Size: 500 × 500 px (aspect ratio 1:1)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: Something Roblox-themed (your own drawing is fine).
+- What it is: Something Roblox-themed.
 - Composition: Square.
 - Manifest id: `fun.roblox`
 
 ### `fun-headphones.png` (optional)
-- Size: 500 × 500 px (aspect ratio 1:1)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
 - What it is: Headphones.
 - Composition: Square, centred.
 - Manifest id: `fun.headphones`
 
 ### `fun-boxing-gloves.png` (optional)
-- Size: 600 × 500 px (aspect ratio 6:5)
+- Size: 800 × 800 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: A pair of boxing gloves.
-- Composition: Centred, slight tilt.
+- What it is: Boxing gloves.
+- Composition: Square, slight tilt.
 - Manifest id: `fun.boxingGloves`
 
-## Projects showcase
-
-### `project-this-website.png` (optional)
-- Size: 1200 × 750 px (aspect ratio 8:5)
-- Background: solid / not transparent
-- What it is: A screenshot of this website.
-- Composition: 16:10.
-- Manifest id: `projects.website`
-
-### `project-resource-pack.png` (optional)
-- Size: 1200 × 750 px (aspect ratio 8:5)
-- Background: solid / not transparent
-- What it is: A screenshot of a Minecraft resource pack idea or test.
-- Composition: 16:10.
-- Manifest id: `projects.resourcePack`
-
-### `project-ai-assistant.png` (optional)
-- Size: 1200 × 750 px (aspect ratio 8:5)
-- Background: solid / not transparent
-- What it is: A sketch or screenshot of an AI assistant experiment.
-- Composition: 16:10.
-- Manifest id: `projects.aiAssistant`
-
-## Outro
+## Contact
 
 ### `outro-easter-egg.png` (optional)
 - Size: 400 × 400 px (aspect ratio 1:1)
 - Background: transparent
-- What it is: A small object that reveals a secret when clicked (your mascot, a creeper, a coin).
+- What it is: A small object that hides a secret when clicked.
 - Composition: Square, centred.
-- Manifest id: `connect.egg`
+- Manifest id: `contact.egg`
 

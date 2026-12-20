@@ -5,7 +5,7 @@ import { writeFileSync } from "node:fs";
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 const ratio = (w, h) => `${w / gcd(w, h)}:${h / gcd(w, h)}`;
 const list = allAssets();
-const titles = { hero: "Hero", about: "Who I actually am", hardware: "Technology and hardware", ai: "AI lab", code: "Coding", business: "Business and ambition", fun: "Games, hobbies and the fun side", projects: "Projects showcase", connect: "Outro" };
+const titles = { hero: "Hero and about", hardware: "The workbench (hardware)", ai: "The AI lab", work: "Things we build", fun: "Off the clock (games, drink, hobbies)", contact: "Contact" };
 
 let md = `# Assets checklist
 
@@ -13,7 +13,7 @@ ${list.length} image slots (${list.filter((a) => a.required).length} marked requ
 
 ## How to add your images
 
-1. Make your image (PNG, or any format as long as the filename matches exactly).
+1. Make your image as a PNG. Until it exists, the site shows a drawn placeholder labelled with the filename it is waiting for.
 2. Put it in \`public/assets/\` with the **exact filename** below.
 3. Refresh the page. The placeholder is replaced automatically. No code edits needed.
 
