@@ -1,0 +1,10 @@
+{
+  "name": "aboutme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "checklist": "node scripts/gen-checklist.mjs",
+    "check": "node scripts/gen-checklist.mjs --check"
+  }
+}
