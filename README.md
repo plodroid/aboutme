@@ -1,25 +1,22 @@
 # plodroid / aboutme
 
-plodroid's corner of the internet: hardware, AI, Minecraft and the things we build. Plain HTML, CSS and JavaScript modules. No framework, no build step.
+My personal site: https://plodroid.github.io/aboutme/
+
+Plain HTML, CSS and JavaScript with Three.js. No build step, nothing loaded from other servers.
 
 ## Run it
 ```bash
-npm run dev        # python3 -m http.server 8080 -> http://localhost:8080
+npm run dev   # http://localhost:8090
 ```
-ES modules need a server; opening `index.html` as a file will not work.
+It needs a server. Opening `index.html` as a file won't load the 3D.
 
-## Edit it
-- Text, lists, projects, socials: `src/data/profile.js`
-- Images: drop PNGs into `public/assets/` using the filenames in [ASSETS_CHECKLIST.md](ASSETS_CHECKLIST.md). Until a file exists, a drawn SVG placeholder with its filename shows instead. Refresh; it swaps automatically.
-- Placeholder drawings: `src/data/drawings.js`
-- Add or change image slots: `src/data/assets.js`, then `npm run checklist`
-- Look and feel: tokens at the top of `src/styles.css`
+## Change it
+- Text, links and projects: `index.html` (computers) and `m.html` (phones and tablets). Change both
+- Pictures: see [IMAGES.md](IMAGES.md)
+- Colours: the tones at the top of `src/styles.css`, and `TONES` in `src/stage/stage.js` (keep the two in step)
+- 3D objects: `src/stage/`
 
-## Deploy
-**GitHub Pages:** Settings > Pages > Deploy from a branch > `main` / root. All paths are relative, so the `/aboutme/` subpath works.
-**Vercel:** import the repo, framework preset "Other", no build command, output directory `.`.
+## Publish
+GitHub Pages serves the root of `main`, so pushing to `main` publishes.
 
-## Notes
-- `PLODROID_BRAIN.md` is private and gitignored.
-- Type: Archivo (self-hosted in `src/fonts/`), SIL Open Font License.
-- Easter eggs are in there. Good luck.
+Fonts: Anybody and Onest (SIL Open Font License). 3D: Three.js (MIT).

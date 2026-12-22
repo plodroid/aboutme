@@ -1,157 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-gl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>plodroid</title>
-<meta name="description" content="plodroid: we take computers apart, tweak everything and build things that actually run. Hardware, AI, Minecraft and what we're building next.">
-<meta name="theme-color" content="#ff6b57">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6b57'/%3E%3Crect x='7' y='10' width='18' height='12' rx='6' fill='%231f1b19'/%3E%3Ccircle cx='12.5' cy='16' r='2' fill='%237fd8b5'/%3E%3Ccircle cx='19.5' cy='16' r='2' fill='%237fd8b5'/%3E%3C/svg%3E">
-<link rel="preload" href="src/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="src/styles.css">
-<script type="module" src="src/main.js"></script>
+<meta name="description" content="Tech nerd, athlete, builder. I make websites, apps and AI tools, and I'm turning that into a business.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="plodroid">
+<meta property="og:description" content="Tech nerd, athlete, builder. Websites, apps and AI tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plodroid.github.io/aboutme/">
+<meta property="og:image" content="https://plodroid.github.io/aboutme/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" media="(max-width: 760px)" href="m.html">
+<!-- Phones and tablets get m.html -->
+<script>if (matchMedia("(hover: none) and (pointer: coarse), (max-width: 760px)").matches) location.replace("m.html" + location.hash)</script>
+<link rel="icon" href="src/icon.svg" type="image/svg+xml">
+<link rel="preload" href="src/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="src/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/new/style.css">
+<script>document.documentElement.className = "js loading"</script>
+<script type="importmap">{"imports":{"three":"./src/vendor/three/three.module.min.js","three/addons/":"./src/vendor/three/addons/"}}</script>
+<script type="module" src="src/new/main.js"></script>
 </head>
 <body>
-<a class="skip" href="#about">Skip to content</a>
+<a class="skip" href="#contact">Skip to contact</a>
+<div id="load" role="progressbar" aria-label="Loading"><div class="rise"><b>plodroid</b></div><i class="rail"><span class="pix" style="--n:23;--w:26;--h:30;--t:1.1s;background-image:url(images/clawd/hop.png)"></span></i></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
 
-<header class="bar" id="bar">
-  <a class="bar-mark" href="#top" aria-label="plodroid, back to top">plodroid</a>
-  <nav class="bar-links" id="bar-links" aria-label="plodroid elsewhere"></nav>
-  <i class="bar-progress" id="progress" aria-hidden="true"></i>
+<header class="top">
+  <a class="name" href="#top">plodroid</a>
+  <a class="mail" href="mailto:housikiki@gmail.com">Email me</a>
 </header>
 
 <main>
-<!-- HERO: the name as a monument -->
-<section id="top" class="ch ch-coral hero" data-ink="dark" aria-labelledby="h-top">
-  <div class="hero-top">
-    <p class="hero-intro" id="hero-intro" data-load style="--d:380ms"></p>
-    <button class="btn btn-ink" id="explore" type="button" data-load style="--d:470ms">
-      <span class="btn-text">Explore the rest</span>
-      <svg class="globe" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="8.5" ry="19"/><path d="M5 24h38M8.5 14h31M8.5 34h31"/></svg>
-    </button>
-  </div>
-  <div class="hero-objects" aria-hidden="true">
-    <div class="obj obj-ram drag spring" data-depth="0.07" data-asset="hardware.ram"></div>
-    <div class="obj obj-can drag spring" data-depth="-0.05" data-asset="fun.monster"></div>
-    <div class="obj obj-block drag spring" data-depth="0.11" data-asset="fun.minecraftBlock"></div>
-    <div class="obj obj-pi drag spring" data-depth="-0.08" data-asset="hardware.raspberryPi"></div>
-  </div>
-  <h1 class="monument" id="h-top" aria-label="plodroid"><span class="monument-word" id="monument" aria-hidden="true">plodroid</span></h1>
-</section>
-
-<!-- ABOUT: portrait as drop cap -->
-<section id="about" class="ch ch-cream about" data-ink="dark" aria-labelledby="h-about">
-  <div class="grid">
-    <div class="about-side">
-      <h2 id="h-about" class="h-sec" data-rise>Who we are</h2>
-      <dl class="facts" id="facts"></dl>
-    </div>
-    <div class="about-body">
-      <p class="statement" id="about-lead"><span class="dropcap" data-asset="hero.avatar" id="avatar-egg" role="button" tabindex="0" aria-label="plodroid avatar. Try clicking it a few times."></span><span class="fill-text" data-fill></span></p>
-      <p class="about-more" id="about-more" data-rise></p>
-    </div>
-  </div>
-  <div class="about-float" aria-hidden="true">
-    <div class="obj obj-pickaxe drag spring" data-depth="0.09" data-asset="fun.minecraftPickaxe"></div>
+<section id="top" style="--h:190">
+  <h1 class="sr">plodroid</h1>
+  <div class="copy hero" data-on="-1 0.3">
+    <p class="big">I build websites, apps and AI tools. Then I go train.</p>
+    <a class="btn main" href="#about">Follow the line</a>
   </div>
 </section>
 
-<div class="marquee ch ch-sunset" data-ink="dark" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
-
-<!-- HARDWARE: square plate, spare text -->
-<section id="hardware" class="ch ch-ink hw" data-ink="light" aria-labelledby="h-hw">
-  <div class="hw-plate-wrap">
-    <div class="hw-plate" id="plate"><div class="plate-inner" id="plate-inner"></div></div>
-    <div class="obj obj-hw-chip" data-depth="-0.1" aria-hidden="true" data-asset="hardware.cpu"></div>
+<section style="--h:210" aria-labelledby="h-about"><i id="about" class="at" style="--at:.42"></i>
+  <div class="copy left" data-on="1.16 1.84">
+    <h2 id="h-about"><span>It started</span> <span>at a desk</span></h2>
+    <p>Computers got me first. Now I make the things that run on them: sites, apps and tools. If something bugs me, I build my own version.</p>
+    <p class="soft">Windows and Linux. Motion design, boxing and fast cars when I log off.</p>
   </div>
-  <div class="hw-copy">
-    <div>
-      <h2 id="h-hw" class="h-sec" data-rise>The workbench</h2>
-      <p class="hw-sub" data-rise>We want to know every part, not just use the whole. Pick one.</p>
-      <div class="tabs" id="tabs" role="tablist" aria-label="PC parts"></div>
-    </div>
-    <div class="hw-detail" id="hw-detail" role="tabpanel" aria-live="polite">
-      <h3 id="part-name"></h3>
-      <p id="part-note"></p>
-    </div>
-    <div class="cells">
-      <button class="cell cell-light" id="next-part" type="button">Next part</button>
-      <button class="cell cell-tone" id="spin-part" type="button">Spin it</button>
+</section>
+
+<section style="--h:300" aria-labelledby="h-tech"><i id="tech" class="at" style="--at:.26"></i>
+  <div class="copy right" data-on="2.12 2.42">
+    <h2 id="h-tech"><span>I had to</span> <span>look inside</span></h2>
+    <p>Fans, pipes, boards, cables. A computer is only magic until you open the side panel, and then it's better than magic.</p>
+  </div>
+  <div class="copy right" data-on="2.6 2.93">
+    <h2><span>So I took it</span> <span>all apart</span></h2>
+    <p>Fans push air. The heatsink pulls heat off the chip. The board feeds everything. The backplate holds it straight.</p>
+    <button type="button" class="btn main" data-act="gpu">Take it apart</button>
+  </div>
+</section>
+
+<section style="--h:420" aria-labelledby="h-gear"><i id="gear" class="at" style="--at:.05"></i>
+  <div class="copy middle" data-on="2.985 3.11">
+    <h2 id="h-gear"><span>Then I needed more</span></h2>
+  </div>
+  <ul class="flat" id="gear-list">
+    <li><img src="images/gear-motherboard.webp" width="535" height="405" alt="" loading="lazy"><h3>Motherboard</h3><p>Everything plugs into it.</p></li>
+    <li><img src="images/gear-airpods-max.webp" width="473" height="494" alt="" loading="lazy"><h3>AirPods Max</h3><p>The world, on mute.</p></li>
+    <li><img src="images/gear-raspberry-pi.webp" width="455" height="326" alt="" loading="lazy"><h3>Raspberry Pi</h3><p>A computer the size of a card.</p></li>
+    <li><img src="images/gear-ram.webp" width="700" height="317" alt="" loading="lazy"><h3>HyperX Fury</h3><p>Because tabs.</p></li>
+    <li><img src="images/gear-esp32.webp" width="573" height="575" alt="" loading="lazy"><h3>ESP32</h3><p>Puts Wi-Fi in anything.</p></li>
+    <li><img src="images/gear-dgx-spark.webp" width="464" height="162" alt="" loading="lazy"><h3>DGX Spark</h3><p>Runs big AI on a desk.</p></li>
+    <li><img src="images/gear-mac-mini.webp" width="209" height="209" alt="" loading="lazy"><h3>Mac mini</h3><p>Small, silent, quick.</p></li>
+    <li><img src="images/gear-glasses.webp" width="464" height="154" alt="" loading="lazy"><h3>Glasses</h3><p>Required by nerd law.</p></li>
+  </ul>
+</section>
+
+<section style="--h:260" aria-labelledby="h-ai"><i id="ai" class="at" style="--at:.42"></i>
+  <div class="copy spread" data-on="4.16 4.8">
+    <h2 id="h-ai"><span>I gave AI a job</span></h2>
+    <p>I don't ask it for fun facts. My agents live in the terminal, take real tasks and hand me the result. I check it, fix it and ship it.</p>
+    <div class="end">
+      <p class="soft">On the team: Claude Code, Codex, Gemini CLI, GitHub Copilot, Cline and Qwen Code, wired into my own tools with MCP.</p>
+      <button type="button" class="btn main" data-act="neural">Send a signal</button>
     </div>
   </div>
 </section>
 
-<!-- AI: one-size name columns -->
-<section id="ai" class="ch ch-peach ai" data-ink="dark" aria-labelledby="h-ai">
-  <div class="grid">
-    <h2 id="h-ai" class="h-sec ai-h" data-rise>The AI lab</h2>
-    <div class="ai-cols" id="ai-cols"></div>
-    <aside class="ai-preview" id="ai-preview" aria-live="polite">
-      <div class="ai-icon" id="ai-icon"></div>
-      <p class="ai-name" id="ai-name">Pick anything on the left</p>
-      <p class="ai-note" id="ai-note">Each name has a note. We compare models, code with them and build towards our own tools.</p>
-    </aside>
-  </div>
-</section>
-
-<!-- WORK: names as one paragraph -->
-<section id="work" class="ch ch-cream work" data-ink="dark" aria-labelledby="h-work">
-  <div class="grid">
-    <p class="work-para" id="work-para"><span class="work-h" id="h-work">Things we build:</span> </p>
-    <div class="work-detail" id="work-detail" aria-live="polite"><span class="badge" id="work-badge">idea</span><span id="work-note">Tap any of them to see where it stands.</span></div>
-  </div>
-</section>
-
-<!-- LEVELS: now / next / someday -->
-<section id="levels" class="ch ch-ink levels" data-ink="light" aria-labelledby="h-levels">
-  <div class="grid">
-    <div class="lv-head">
-      <h2 id="h-levels" class="h-sec" data-rise>Now, next, someday</h2>
-      <p class="lv-sub" data-rise>Where we are today and where we're headed. Drag the bar to level up.</p>
-    </div>
-    <div class="lv-main">
-      <div class="xp" id="xp">
-        <div class="xp-bar" id="xp-bar" aria-hidden="true"></div>
-        <input class="xp-range" id="xp-range" type="range" min="0" max="100" step="1" value="0" aria-label="Level: now, next or someday" aria-valuetext="Now">
-        <div class="xp-stops" id="xp-stops"></div>
-      </div>
-      <div class="lv-card" id="lv-card" aria-live="polite">
-        <p class="lv-level" id="lv-level">Now</p>
-        <ul class="lv-list" id="lv-list"></ul>
-        <p class="lv-joke" id="lv-joke"></p>
-      </div>
+<section style="--h:220" aria-labelledby="h-training"><i id="training" class="at" style="--at:.45"></i>
+  <div class="copy spread" data-on="5.16 5.84">
+    <h2 id="h-training"><span>Same rule</span> <span>with iron</span></h2>
+    <p>One more than last time. That's the whole plan, for lifting and for code. Boring for a week, crazy after a year.</p>
+    <div class="end count">
+      <output id="reps"><b>0</b> reps</output>
+      <button type="button" class="btn main" data-act="barbell" data-count="reps">Do a rep</button>
     </div>
   </div>
 </section>
 
-<!-- FUN: staggered pieces in empty ground -->
-<section id="fun" class="ch ch-pink fun" data-ink="dark" aria-labelledby="h-fun">
-  <div class="grid">
-    <div class="fun-head">
-      <h2 id="h-fun" class="h-sec" data-rise>Off the clock</h2>
-      <p class="fun-note" id="fun-note" aria-live="polite">Games, the pink can and the gloves. Tap anything.</p>
+<section style="--h:200" aria-labelledby="h-bag"><i id="bag" class="at" style="--at:.45"></i>
+  <div class="copy right" data-on="6.16 6.82">
+    <h2 id="h-bag"><span>Stuck? I hit</span> <span>something</span></h2>
+    <p>Boxing is my off switch. Good luck overthinking a bug with a glove coming at you.</p>
+    <div class="count">
+      <output id="hits"><b>0</b> hits</output>
+      <button type="button" class="btn main" data-act="heavybag" data-count="hits">Hit the bag</button>
     </div>
   </div>
-  <div class="fun-field" id="fun-field"></div>
 </section>
 
-<!-- CONTACT: the email as display type -->
-<section id="contact" class="ch ch-ink contact" data-ink="light" aria-labelledby="h-contact">
-  <h2 id="h-contact" class="contact-line" data-rise></h2>
-  <a class="email" id="email" href="mailto:housikiki@gmail.com"></a>
-  <div class="contact-foot">
-    <ul class="contact-links" id="contact-links"></ul>
-    <button class="egg" id="egg" type="button" aria-label="A present. Open it."><span data-asset="contact.egg"></span><span class="egg-msg" id="egg-msg">don't open this</span></button>
+<section style="--h:260" aria-labelledby="h-business"><i id="business" class="at" style="--at:.55"></i>
+  <div class="copy left" data-on="7.2 7.82">
+    <h2 id="h-business"><span>All of it goes</span> <span>in one case</span></h2>
+    <ol class="plan">
+      <li><b>Now</b> Plexium: websites and desktop apps for real people.</li>
+      <li><b>Next</b> My own small AI products, ones worth paying for.</li>
+      <li><b>Then</b> A tech company, full time, with my name on it.</li>
+    </ol>
+    <div class="row"><button type="button" class="btn main" data-act="briefcase">Open the case</button><a class="btn" href="https://plexium.rweb.site/portfolio/#pricing">See prices</a></div>
+  </div>
+</section>
+
+<section class="works" style="--h:560" aria-label="Work"><i id="work" class="at" style="--at:.15"></i>
+  <article class="copy job" data-on="8.05 8.235"><img class="flat" src="images/work-portfolio.jpg" width="1600" height="1000" alt="" loading="lazy"><h2><span>Plexium Portfolio</span></h2><p>Where clients find me. There's a sphere of particles, and yes, you can push it.</p><a class="btn main" href="https://plexium.rweb.site/portfolio/">Open Plexium</a></article>
+  <article class="copy job" data-on="8.265 8.445"><img class="flat" src="images/work-halcyon.jpg" width="1600" height="1000" alt="" loading="lazy"><h2><span>Halcyon One</span></h2><p>A headphone launch that plays like a film, with a 3D headset you can spin.</p><a class="btn main" href="https://plexium.rweb.site/halcyon/">Open Halcyon</a></article>
+  <article class="copy job" data-on="8.475 8.655"><img class="flat" src="images/work-ferment.jpg" width="1600" height="1000" alt="" loading="lazy"><h2><span>Ferment &amp; Co.</span></h2><p>A coffee roastery with a working cart, a brew timer and a globe of its farms.</p><a class="btn main" href="https://plexium.rweb.site/ferment/">Open Ferment</a></article>
+  <article class="copy job" data-on="8.685 8.86"><img class="flat" src="images/work-forma.jpg" width="1600" height="1000" alt="" loading="lazy"><h2><span>Forma Studio</span></h2><p>An architecture studio where you stack your own building, live, in 3D.</p><a class="btn main" href="https://plexium.rweb.site/forma/">Open Forma</a></article>
+</section>
+
+<section id="contact" style="--h:100" aria-labelledby="h-contact">
+  <div class="copy left last" data-on="8.95 10">
+    <img class="coffee" src="images/clawd/coffee.webp" width="400" height="232" alt="">
+    <h2 id="h-contact"><span>The line ends</span> <span>with you</span></h2>
+    <p>Got something that should exist? Tell me about it.</p>
+    <div class="row"><a class="btn main" href="mailto:housikiki@gmail.com">Email me</a><button type="button" class="btn" id="copy" data-email="housikiki@gmail.com" aria-live="polite">Copy email</button></div>
+    <div class="row links"><a href="https://github.com/plodroid">GitHub</a><a href="https://www.instagram.com/plodroid">Instagram</a><a href="https://www.youtube.com/@plodroid">YouTube</a></div>
   </div>
 </section>
 </main>
 
-<footer class="ch ch-coral foot" data-ink="dark">
-  <p class="foot-word" id="foot-word" aria-hidden="true">plodroid</p>
-  <p class="foot-small">Made by hand by plodroid. Type: Archivo, SIL Open Font License. Somewhere in here there's a cheat code.</p>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="guide" aria-label="Sections">
+  <div class="track"><i class="lit"></i><span id="clawd" class="pix" aria-hidden="true"></span></div>
+  <ul><li><a href="#top">Start</a></li><li><a href="#about">Desk</a></li><li><a href="#tech">Inside</a></li><li><a href="#gear">Gear</a></li><li><a href="#ai">AI</a></li><li><a href="#training">Iron</a></li><li><a href="#bag">Bag</a></li><li><a href="#business">Plan</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Talk</a></li></ul>
+</nav>
 </body>
 </html>
